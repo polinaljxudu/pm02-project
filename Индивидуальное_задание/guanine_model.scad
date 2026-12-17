@@ -32,3 +32,12 @@ module magnet_holes() {
     translate([w - hole_m_h, mag_y, mag_z])
         rotate([0, 90, 0]) cylinder(d = hole_m_d, h = hole_m_h + 0.1);
 }
+
+module guanine() {
+    difference() {
+        guanine_body();
+        magnet_holes();
+    }
+}
+
+guanine();
