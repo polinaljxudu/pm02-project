@@ -30,3 +30,10 @@ module cytosine_2d() {
 module cytosine_body() {
     linear_extrude(height = t) cytosine_2d();
 }
+
+module magnet_holes() {
+    translate([-0.1, mag_y, mag_z])
+        rotate([0, 90, 0]) cylinder(d = hole_m_d, h = hole_m_h + 0.1);
+    translate([w - hole_m_h, mag_y, mag_z])
+        rotate([0, 90, 0]) cylinder(d = hole_m_d, h = hole_m_h + 0.1);
+}
