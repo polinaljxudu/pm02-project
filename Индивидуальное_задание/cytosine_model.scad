@@ -13,3 +13,7 @@ module cytosine_2d() {
         translate([w/2, body_h]) circle(r = cut_r);
     }
 }
+
+module cytosine_body() {
+    linear_extrude(height = t) cytosine_2d();
+}
