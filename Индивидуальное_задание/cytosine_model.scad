@@ -6,3 +6,10 @@ body_h  = 11.5;
 bowl_r  = 4.0;
 fit     = 0.25;
 cut_r   = bowl_r + fit;   // 4.25
+
+module cytosine_2d() {
+    difference() {
+        square([w, body_h]);
+        translate([w/2, body_h]) circle(r = cut_r);
+    }
+}
