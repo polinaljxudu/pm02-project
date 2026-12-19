@@ -27,3 +27,8 @@ module overlap_check() {
             }
     }
 }
+
+MODE = 1;
+
+if (MODE == 1) assembly();
+else           overlap_check();
