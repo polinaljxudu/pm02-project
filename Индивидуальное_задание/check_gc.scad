@@ -3,7 +3,7 @@ $fn = 96;
 use <guanine_model.scad>
 use <cytosine_model.scad>
 
-body_h = 14;   // match models
+body_h = 14 * 1.5;   // match models
 
 module assembly() {
     cytosine();

@@ -1,34 +1,36 @@
 $fn = 96;
 
-w       = 11.0;
-t       = 6.0;
-body_h  = 14.0;
-bowl_r  = 4.0;
-fit     = 0.25;
+scale = 1.5;
+
+w       = 11.0 * scale;
+t       = 6.0 * scale;
+body_h  = 14.0 * scale;
+bowl_r  = 4.0 * scale;
+fit     = 0.25 * scale;
 cut_r   = bowl_r + fit;   // 4.25
 
 mag_d    = 4.9;
 mag_h    = 4.6;
-clear_m  = 0.1;
+clear_m  = 0.2;
 hole_m_d = mag_d + clear_m;   // 5.1
 hole_m_h = mag_h + clear_m;   // 4.8
 r_h      = hole_m_d / 2;      // 2.55
 
 // magnet position below the cut
 y_low_cut = body_h - cut_r;            // 7.25
-gap_arc   = 0.25;
+gap_arc   = 0.25 * scale;
 mag_y     = y_low_cut - r_h - gap_arc;
 mag_z     = t / 2;                     // 3.0
 
 letter       = "C";
-letter_h     = 4.0;
+letter_h     = 5.5 * scale;
 letter_font  = "Arial:style=Bold";
 letter_fit   = 0.0;
 letter_x     = w / 2;
-letter_y     = 2.2;
-letter_depth = 1.5;
+letter_y     = 3.5 * scale;
+letter_depth = 1.5 * scale;
 
-insert_gap   = 3.0;
+insert_gap   = 3.0 * scale;
 
 module cytosine_2d() {
     difference() {
