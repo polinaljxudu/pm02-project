@@ -9,7 +9,7 @@ cut_r   = bowl_r + fit;   // 4.25
 
 mag_d    = 4.9;
 mag_h    = 4.6;
-clear_m  = 0.2;
+clear_m  = 0.1;
 hole_m_d = mag_d + clear_m;   // 5.1
 hole_m_h = mag_h + clear_m;   // 4.8
 r_h      = hole_m_d / 2;      // 2.55
