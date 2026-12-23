@@ -11,7 +11,7 @@ v_cut   = v_depth + 0.5;
 
 mag_d    = 4.9;
 mag_h    = 4.6;
-clear_m  = 0.2;
+clear_m  = 0.23;
 hole_m_d = mag_d + clear_m;   
 hole_m_h = mag_h + clear_m;   
 r_h      = hole_m_d / 2;      
@@ -31,6 +31,9 @@ letter_depth = 1.5  * scale;
 
 insert_gap   = 3.0  * scale;   
 
+roof_len   = hole_m_h + 0.2;
+roof_angle = 30;
+
 module adenine_2d() {
     difference() {
         square([w, body_h]);                
@@ -42,11 +45,21 @@ module adenine_body() {
     linear_extrude(height = t) adenine_2d();
 }
 
-module magnet_holes() {
-    translate([-0.1, mag_y, mag_z])
-        rotate([0, 90, 0]) cylinder(d = hole_m_d, h = hole_m_h + 0.1);
-    translate([w - hole_m_h, mag_y, mag_z])
-        rotate([0, 90, 0]) cylinder(d = hole_m_d, h = hole_m_h + 0.1);
+module magnet_cut() {
+    len = roof_len;
+    pts = concat(
+        [for (a = [roof_angle : 4 : 360 - roof_angle]) 
+            [r_h * cos(a), r_h * sin(a)]],
+        [[r_h / cos(roof_angle), 0]]
+    );
+    translate([hole_m_h + 0.1, mag_y, mag_z])
+        rotate([0, -90, 0])
+            linear_extrude(height = len)
+                polygon(pts);
+    translate([w + 0.1, mag_y, mag_z])
+        rotate([0, -90, 0])
+            linear_extrude(height = len)
+                polygon(pts);
 }
 
 module letter_2d() {
@@ -66,7 +79,7 @@ module adenine_body_with_recess() {
 module adenine() {
     difference() { 
         adenine_body_with_recess(); 
-        magnet_holes();
+        magnet_cut();
     }
 }
 
@@ -76,6 +89,6 @@ module letter_insert() {
 }
 module print_layout() {
     adenine();
-    translate([w + insert_gap, letter_y, 0]) letter_insert();
+    //translate([w + insert_gap, letter_y, 0]) letter_insert();
 }
 print_layout();

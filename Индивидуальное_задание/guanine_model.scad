@@ -12,7 +12,7 @@ fit     = 0.25 * scale;
 
 mag_d    = 4.9;
 mag_h    = 4.6;
-clear_m  = 0.27;
+clear_m  = 0.23;
 hole_m_d = mag_d + clear_m;   // 5.1
 hole_m_h = mag_h + clear_m;   // 4.8
 r_h      = hole_m_d / 2;      // 2.55
@@ -102,7 +102,7 @@ module letter_insert() {
 }
 
 module print_layout() {
-    //guanine();
+    guanine();
     translate([w + insert_gap, letter_y, 0])
         letter_insert();
 }
